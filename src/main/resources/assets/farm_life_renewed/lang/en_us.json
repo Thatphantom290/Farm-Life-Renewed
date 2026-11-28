@@ -1,0 +1,23 @@
+{
+  "creative_tab.farm_life_renewed_tab": "Farm Life Renewed",
+
+  "item.farm_life_renewed.tribull_shank": "Raw Tri-bull Shank",
+  "item.farm_life_renewed.cooked_tribull_shank": "Cooked Tri-bull Shank",
+  "item.farm_life_renewed.music_disc_life_on_the_farm": "Music Disc",
+  "item.farm_life_renewed.music_disc_life_on_the_farm.desc": "Mr. Esuoh - Life on the Farm",
+  "item.farm_life_renewed.disc_fragment_life_on_the_farm": "Disc Fragment",
+  "item.farm_life_renewed.disc_fragment_life_on_the_farm.desc": "Music Disc - Life on the Farm",
+  "item.farm_life_renewed.tribull_milk": "Tri-bull Milk Bucket",
+  "item.farm_life_renewed.tribull_cheese_wedge": "Tri-bull Cheese Wedge",
+
+  "item.farm_life_renewed.domestic_tribull_spawn_egg": "Domestic Tri-bull Spawn Egg",
+
+  "block.farm_life_renewed.tribull_milk_cauldron": "Tri-bull Milk Cauldron",
+  "block.farm_life_renewed.tribull_cheese_wheel": "Tri-bull Cheese Wheel",
+
+  "entity.farm_life_renewed.domestic_tribull": "Domestic Tri-bull",
+
+  "farm_life_renewed.domestic_tribull.ambient": "Domestic Tri-bull grunts",
+  "farm_life_renewed.domestic_tribull.hurt": "Domestic Tri-bull hurts",
+  "farm_life_renewed.domestic_tribull.death": "Domestic Tri-bull dies"
+}

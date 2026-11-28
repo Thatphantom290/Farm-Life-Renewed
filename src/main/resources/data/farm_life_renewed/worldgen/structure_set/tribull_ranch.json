@@ -1,0 +1,17 @@
+{
+  "structures": [
+    {
+      "structure": "farm_life_renewed:tribull_ranch",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 5932485985,
+
+    "spacing": 40,
+
+    "separation": 30,
+
+    "type": "minecraft:random_spread"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "bites=0": {
+      "model": "farm_life_renewed:block/cheese_wheel"
+    },
+    "bites=1": {
+      "model": "farm_life_renewed:block/cheese_wheel_slice1"
+    },
+    "bites=2": {
+      "model": "farm_life_renewed:block/cheese_wheel_slice2"
+    },
+    "bites=3": {
+      "model": "farm_life_renewed:block/cheese_wheel_slice3"
+    },
+    "bites=4": {
+      "model": "farm_life_renewed:block/cheese_wheel_slice4"
+    }
+  }
+}
