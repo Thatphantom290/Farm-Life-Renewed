@@ -17,7 +17,9 @@
 
   "entity.farm_life_renewed.domestic_tribull": "Domestic Tri-bull",
 
-  "farm_life_renewed.domestic_tribull.ambient": "Domestic Tri-bull grunts",
-  "farm_life_renewed.domestic_tribull.hurt": "Domestic Tri-bull hurts",
-  "farm_life_renewed.domestic_tribull.death": "Domestic Tri-bull dies"
+  "jukebox_song.farm_life_renewed.life_on_the_farm": "Mr. Esuoh - Life on the Farm",
+
+  "subtitles.farm_life_renewed.domestic_tribull_ambient": "Domestic Tri-bull grunts",
+  "subtitles.farm_life_renewed.domestic_tribull_hurt": "Domestic Tri-bull hurts",
+  "subtitles.farm_life_renewed.domestic_tribull_death": "Domestic Tri-bull dies"
 }

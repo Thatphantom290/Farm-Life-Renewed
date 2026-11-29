@@ -15,7 +15,7 @@ public class FLRJukeboxSounds {
     public static final ResourceKey<JukeboxSong> LIFE_ON_THE_FARM = create("life_on_the_farm");
 
     public static void bootstrap(BootstrapContext<JukeboxSong> context) {
-        register(context, LIFE_ON_THE_FARM, FLRSoundEvents.LIFE_ON_THE_FARM_DISC,  2223, 15);
+        register(context, LIFE_ON_THE_FARM, FLRSoundEvents.LIFE_IN_THE_FARM_DISC,  111, 15);
     }
 
     private static ResourceKey<JukeboxSong> create(String name) {

@@ -29,9 +29,7 @@ public class FLRItems {
     public static final DeferredItem<Item> TRIBULL_MILK = registerItem("tribull_milk", () -> new MilkBucketItem(new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
     public static final DeferredItem<Item> TRIBULL_CHEESE_WEDGE = registerItem("tribull_cheese_wedge", () -> new CheeseWedgeItem(new Item.Properties().food(new FoodProperties.Builder().saturationModifier(0.25F).nutrition(3).build())));
     public static final DeferredItem<Item> DISC_FRAGMENT_LIFE_ON_THE_FARM = registerItem("disc_fragment_life_on_the_farm", () -> new DiscFragmentItem(new Item.Properties()));
-    public static final DeferredItem<Item> MUSIC_DISC_LIFE_ON_THE_FARM  = registerItemNoLang("music_disc_life_on_the_farm", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(FLRJukeboxSounds.LIFE_ON_THE_FARM)));
-
-    public static final DeferredItem<Item> LOGO_ITEM = registerItem("logo_item", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> MUSIC_DISC_LIFE_ON_THE_FARM = registerItemNoLang("music_disc_life_on_the_farm", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(FLRJukeboxSounds.LIFE_ON_THE_FARM)));
 
     private static <I extends Item> DeferredItem<I> registerItem(String name, Supplier<? extends I> supplier) {
         DeferredItem<I> item = ITEMS.register(name, supplier);

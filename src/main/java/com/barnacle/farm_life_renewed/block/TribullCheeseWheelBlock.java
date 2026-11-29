@@ -38,20 +38,13 @@ public class TribullCheeseWheelBlock extends Block {
         return SHAPE_BY_BITE[p_51222_.getValue(BITES)];
     }
 
-    public InteractionResult use(BlockState p_51202_, Level p_51203_, BlockPos p_51204_, Player p_51205_, InteractionHand p_51206_, BlockHitResult p_51207_) {
-        ItemStack itemstack = p_51205_.getItemInHand(p_51206_);
-
-        if (p_51203_.isClientSide) {
-            if (eat(p_51203_, p_51204_, p_51202_, p_51205_).consumesAction()) {
-                return InteractionResult.SUCCESS;
-            }
-
-            if (itemstack.isEmpty()) {
-                return InteractionResult.CONSUME;
-            }
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        InteractionResult result = eat(level, pos, state, player);
+        if (result.consumesAction()) {
+            return result;
         }
-
-        return eat(p_51203_, p_51204_, p_51202_, p_51205_);
+        return player.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() ? InteractionResult.CONSUME : InteractionResult.PASS;
     }
 
     protected static InteractionResult eat(LevelAccessor p_51186_, BlockPos p_51187_, BlockState p_51188_, Player p_51189_) {

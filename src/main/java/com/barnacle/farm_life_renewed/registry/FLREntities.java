@@ -19,7 +19,7 @@ public class FLREntities {
 
     public static List<DeferredHolder<EntityType<?>, ? extends EntityType<?>>> ENTITY_TRANSLATIONS = new ArrayList<>();
 
-    public static final DeferredHolder<EntityType<?>, EntityType<DomesticTribull>> DOMESTIC_TRIBULL = registerEntity("doemstic_tribull", DomesticTribull::new, MobCategory.CREATURE, builder -> builder.sized(1.1f, 1.2f).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<DomesticTribull>> DOMESTIC_TRIBULL = registerEntity("domestic_tribull", DomesticTribull::new, MobCategory.CREATURE, builder -> builder.sized(1.1f, 1.2f).clientTrackingRange(10));
 
     public static <E extends Entity> DeferredHolder<EntityType<?>, EntityType<E>> registerEntity(String name, EntityType.EntityFactory<E> factory, MobCategory entityClassification, Consumer<EntityType.Builder<E>> builderConsumer) {
         DeferredHolder<EntityType<?>, EntityType<E>> entity = registerEntityNoLang(name, factory, entityClassification, builderConsumer);

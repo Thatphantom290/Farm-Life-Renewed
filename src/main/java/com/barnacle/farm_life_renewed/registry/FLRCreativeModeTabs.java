@@ -12,7 +12,7 @@ public class FLRCreativeModeTabs {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TAB = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, FarmLifeRenewed.MOD_ID);
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FARM_LIFE_RENEWED_TAB = CREATIVE_MODE_TAB.register("farm_life_renewed_tab",
-            () -> CreativeModeTab.builder().icon(() -> new ItemStack(FLRItems.LOGO_ITEM.get()))
+            () -> CreativeModeTab.builder().icon(() -> new ItemStack(FLRBlocks.TRIBULL_CHEESE_WHEEL.get().asItem()))
                     .title(Component.translatable("creative_tab.farm_life_renewed_tab"))
                     .displayItems((parameters, output) -> {
                         output.accept(FLRBlocks.TRIBULL_CHEESE_WHEEL.get().asItem());
@@ -21,6 +21,9 @@ public class FLRCreativeModeTabs {
                         output.accept(FLRItems.COOKED_TRIBULL_SHANK.get());
                         output.accept(FLRItems.TRIBULL_SHANK.get());
                         output.accept(FLRItems.DOMESTIC_TRIBULL_SPAWN_EGG.get());
+
+                        output.accept(FLRItems.DISC_FRAGMENT_LIFE_ON_THE_FARM.get());
+                        output.accept(FLRItems.MUSIC_DISC_LIFE_ON_THE_FARM.get());
                     })
                     .build());
 }

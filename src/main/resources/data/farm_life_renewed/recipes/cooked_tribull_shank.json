@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:smelting",
-  "ingredient": {
-    "item": "farm_life_renewed:tribull_shank"
-  },
-  "result": "farm_life_renewed:cooked_tribull_shank",
-  "experience": 0.35,
-  "cookingtime": 200
-}

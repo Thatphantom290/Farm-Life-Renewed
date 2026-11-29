@@ -1,5 +1,6 @@
 package com.barnacle.farm_life_renewed.block;
 
+import com.barnacle.farm_life_renewed.registry.FLRBlocks;
 import com.barnacle.farm_life_renewed.registry.FLRParticleTypes;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -8,6 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -15,10 +17,12 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractCauldronBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
 public class TribullMilkCauldronBlock extends AbstractCauldronBlock {
@@ -70,5 +74,29 @@ public class TribullMilkCauldronBlock extends AbstractCauldronBlock {
     @Override
     public boolean isRandomlyTicking(BlockState p_49921_) {
         return p_49921_.getValue(STAGE) < 3;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (state.getValue(STAGE) == 3) {
+            ItemStack cheeseWheel = new ItemStack(FLRBlocks.TRIBULL_CHEESE_WHEEL.get().asItem());
+
+            boolean canFit = player.getInventory().getFreeSlot() != -1
+                    || player.getInventory().getSlotWithRemainingSpace(cheeseWheel) != -1;
+
+            if (!canFit) {
+                return InteractionResult.FAIL;
+            }
+
+            if (!level.isClientSide) {
+                level.setBlock(pos, Blocks.CAULDRON.defaultBlockState(), 2);
+                level.playSound(null, pos, SoundEvents.WET_GRASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                player.getInventory().add(cheeseWheel);
+            }
+
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+
+        return super.useWithoutItem(state, level, pos, player, hitResult);
     }
 }

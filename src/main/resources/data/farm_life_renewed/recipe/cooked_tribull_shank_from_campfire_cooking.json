@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": {
+    "item": "farm_life_renewed:tribull_shank"
+  },
+  "result": {
+    "id": "farm_life_renewed:cooked_tribull_shank"
+  }
+}

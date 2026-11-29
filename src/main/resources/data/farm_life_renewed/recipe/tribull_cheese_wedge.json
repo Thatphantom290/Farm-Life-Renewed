@@ -1,12 +1,13 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "category": "misc",
   "ingredients": [
     {
       "item": "farm_life_renewed:tribull_cheese_wheel"
     }
   ],
   "result": {
-    "item": "farm_life_renewed:tribull_cheese_wedge",
+    "id": "farm_life_renewed:tribull_cheese_wedge",
     "count": 4
   }
 }

@@ -23,41 +23,79 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
+import javax.annotation.Nullable;
+
 public class DomesticTribull extends AnimatedTamableAnimal {
 
     public DomesticTribull(EntityType<? extends DomesticTribull> type, Level worldIn) {
         super(type, worldIn);
     }
 
+    @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.15D, false));
+        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.15D, false) {
+            @Override
+            public boolean canUse() {
+                return !DomesticTribull.this.isBaby() && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return !DomesticTribull.this.isBaby() && super.canContinueToUse();
+            }
+        });
         this.goalSelector.addGoal(2, new BreedGoal(this, 1.0D));
         this.goalSelector.addGoal(3, new TemptGoal(this, 1.25D, stack -> stack.is(Items.BEETROOT), false));
         this.goalSelector.addGoal(4, new FollowParentGoal(this, 1.25D));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0D));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
-        this.targetSelector.addGoal(0, new HurtByTargetGoal(this));
+
+        this.targetSelector.addGoal(0, new HurtByTargetGoal(this) {
+            @Override
+            public boolean canUse() {
+                return !DomesticTribull.this.isBaby() && super.canUse();
+            }
+        });
+    }
+
+    @Override
+    public void setTarget(@Nullable LivingEntity target) {
+        if (this.isBaby()) {
+            super.setTarget(null);
+            return;
+        }
+        super.setTarget(target);
     }
 
     public static AttributeSupplier.Builder registerAttributes() {
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 14.0D).add(Attributes.MOVEMENT_SPEED, 0.2D).add(Attributes.ATTACK_DAMAGE, 2.5D);
     }
 
+    @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack itemstack = player.getItemInHand(hand);
         if (itemstack.is(Items.BUCKET) && !this.isBaby()) {
-            player.playSound(SoundEvents.COW_MILK, 1.0F, 1.0F);
-            ItemStack itemstack1 = ItemUtils.createFilledResult(itemstack, player, FLRItems.TRIBULL_MILK.get().getDefaultInstance());
-            player.setItemInHand(hand, itemstack1);
+            if (!this.level().isClientSide) {
+                this.level().playSound(null, this, SoundEvents.COW_MILK, this.getSoundSource(), 1.0F, 1.0F);
+                ItemStack milkStack = FLRItems.TRIBULL_MILK.get().getDefaultInstance();
 
-            setAggressive(true);
-            setTarget(player);
+                if (player.getAbilities().instabuild) {
+                    if (!player.getInventory().contains(milkStack)) {
+                        player.getInventory().add(milkStack);
+                    }
+                } else {
+                    ItemStack result = ItemUtils.createFilledResult(itemstack, player, milkStack, false);
+                    player.setItemInHand(hand, result);
+                }
+
+                setAggressive(true);
+                setTarget(player);
+            }
             return InteractionResult.sidedSuccess(this.level().isClientSide);
-        } else {
-            return super.mobInteract(player, hand);
         }
+        return super.mobInteract(player, hand);
     }
 
     public boolean isFood(ItemStack stack) {
@@ -95,6 +133,7 @@ public class DomesticTribull extends AnimatedTamableAnimal {
 
     @Override
     public void setupAnimationStates() {
-
+        this.walkAnimationState.animateWhen(this.isAlive(), this.tickCount);
+        this.idleAnimationState.animateWhen(this.isAlive(), this.tickCount);
     }
 }

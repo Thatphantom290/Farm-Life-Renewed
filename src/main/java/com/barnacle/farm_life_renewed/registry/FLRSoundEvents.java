@@ -13,7 +13,7 @@ public class FLRSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> DOMESTIC_TRIBULL_HURT = registerSoundEvent("domestic_tribull_hurt");
     public static final DeferredHolder<SoundEvent, SoundEvent> DOMESTIC_TRIBULL_DEATH = registerSoundEvent("domestic_tribull_death");
 
-    public static final DeferredHolder<SoundEvent, SoundEvent> LIFE_ON_THE_FARM_DISC = registerSoundEvent("music_disc_life_in_the_farm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LIFE_IN_THE_FARM_DISC = registerSoundEvent("life_in_the_farm_disc");
 
     private static DeferredHolder<SoundEvent, SoundEvent> registerSoundEvent(final String soundName) {
         return SOUND_EVENT.register(soundName, () -> SoundEvent.createVariableRangeEvent(FarmLifeRenewed.location(soundName)));

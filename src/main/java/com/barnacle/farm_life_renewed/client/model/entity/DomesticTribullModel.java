@@ -5,8 +5,6 @@ import com.barnacle.farm_life_renewed.entity.mob.DomesticTribull;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.util.Mth;
 import com.platypushasnohat.sinew.client.model.entity.SinewEntityModel;
 
 public class DomesticTribullModel extends SinewEntityModel<DomesticTribull> {
@@ -72,13 +70,24 @@ public class DomesticTribullModel extends SinewEntityModel<DomesticTribull> {
 
     @Override
     protected void setupAnimations(DomesticTribull entity, float limbSwing, float limbSwingAmount, float ageInTicks, float partialTicks, float netHeadYaw, float headPitch) {
+        this.root.xScale = 1.0F;
+        this.root.yScale = 1.0F;
+        this.root.zScale = 1.0F;
+        this.root.y = 8.0F;
+
         this.animateWalkSmooth(entity.walkAnimationState, DomesticTribullAnimations.WALK, limbSwing, limbSwingAmount, partialTicks);
         this.animateIdleSmooth(entity.idleAnimationState, DomesticTribullAnimations.IDLE, ageInTicks, partialTicks, limbSwingAmount);
 
         this.head.xRot = headPitch * 0.017453292F;
         this.head.yRot = netHeadYaw * 0.017453292F;
 
-        if (this.young) this.applyStatic(DomesticTribullAnimations.BABY_TRANSFORM);
+        if (entity.isBaby()) {
+            this.root.xScale = 0.5F;
+            this.root.yScale = 0.5F;
+            this.root.zScale = 0.5F;
+            this.root.y = 16.0F;
+            this.applyStatic(DomesticTribullAnimations.BABY_TRANSFORM);
+        }
     }
 
     @Override

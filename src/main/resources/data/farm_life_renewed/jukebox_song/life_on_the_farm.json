@@ -1,0 +1,8 @@
+{
+  "comparator_output": 15,
+  "description": {
+    "translate": "jukebox_song.farm_life_renewed.life_on_the_farm"
+  },
+  "length_in_seconds": 111,
+  "sound_event": "farm_life_renewed:life_in_the_farm_disc"
+}
