@@ -6,7 +6,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "farm_life_renewed:tribull_ranch",
-        "processors": "minecraft:empty",
+        "processors": "farm_life_renewed:tribull_ranch_loot",
         "projection": "rigid"
       }
     }

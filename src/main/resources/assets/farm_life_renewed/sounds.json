@@ -21,10 +21,10 @@
     ],
     "subtitle": "subtitles.farm_life_renewed.domestic_tribull_ambient"
   },
-  "life_in_the_farm_disc": {
+  "life_on_the_farm_disc": {
     "sounds": [
       {
-        "name": "farm_life_renewed:records/life_in_the_farm",
+        "name": "farm_life_renewed:records/life_on_the_farm",
         "stream": true
       }
     ]
