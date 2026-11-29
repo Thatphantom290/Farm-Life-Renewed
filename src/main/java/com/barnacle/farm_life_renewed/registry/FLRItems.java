@@ -25,7 +25,7 @@ public class FLRItems {
     public static final DeferredItem<Item> DOMESTIC_TRIBULL_SPAWN_EGG = registerSpawnEggItem("domestic_tribull", FLREntities.DOMESTIC_TRIBULL, 0x92b3b0, 0xce4e4e);
 
     public static final DeferredItem<Item> TRIBULL_SHANK = registerItem("tribull_shank", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3f).effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 0), 0.25f).build())));
-    public static final DeferredItem<Item> COOKED_TRIBULL_SHANK = registerItem("cooked_tribull_shank", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.75f).effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 0), 0.10f).alwaysEdible().build())));
+    public static final DeferredItem<Item> COOKED_TRIBULL_SHANK = registerItem("cooked_tribull_shank", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.75f).effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 0), 0.10f).build())));
     public static final DeferredItem<Item> TRIBULL_MILK = registerItem("tribull_milk", () -> new MilkBucketItem(new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
     public static final DeferredItem<Item> TRIBULL_CHEESE_WEDGE = registerItem("tribull_cheese_wedge", () -> new CheeseWedgeItem(new Item.Properties().food(new FoodProperties.Builder().saturationModifier(0.25F).nutrition(3).build())));
     public static final DeferredItem<Item> DISC_FRAGMENT_LIFE_ON_THE_FARM = registerItem("disc_fragment_life_on_the_farm", () -> new DiscFragmentItem(new Item.Properties()));

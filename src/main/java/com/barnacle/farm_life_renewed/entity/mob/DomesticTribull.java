@@ -5,6 +5,8 @@ import com.barnacle.farm_life_renewed.registry.FLRSoundEvents;
 import com.barnacle.farm_life_renewed.registry.FLRItems;
 import com.platypushasnohat.sinew.entity.base.AnimatedTamableAnimal;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -26,6 +28,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import javax.annotation.Nullable;
 
 public class DomesticTribull extends AnimatedTamableAnimal {
+
+    private static final int MILK_COOLDOWN_TICKS = 24000;
+    private static final String NBT_MILK_COOLDOWN = "MilkCooldown";
+
+    private int milkCooldown = 0;
 
     public DomesticTribull(EntityType<? extends DomesticTribull> type, Level worldIn) {
         super(type, worldIn);
@@ -74,10 +81,33 @@ public class DomesticTribull extends AnimatedTamableAnimal {
     }
 
     @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (this.milkCooldown > 0) {
+            this.milkCooldown--;
+        }
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag compound) {
+        super.addAdditionalSaveData(compound);
+        compound.putInt(NBT_MILK_COOLDOWN, this.milkCooldown);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag compound) {
+        super.readAdditionalSaveData(compound);
+    }
+
+    @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack itemstack = player.getItemInHand(hand);
         if (itemstack.is(Items.BUCKET) && !this.isBaby()) {
             if (!this.level().isClientSide) {
+                if (this.milkCooldown > 0) {
+                    return InteractionResult.PASS;
+                }
+
                 this.level().playSound(null, this, SoundEvents.COW_MILK, this.getSoundSource(), 1.0F, 1.0F);
                 ItemStack milkStack = FLRItems.TRIBULL_MILK.get().getDefaultInstance();
 
@@ -90,6 +120,7 @@ public class DomesticTribull extends AnimatedTamableAnimal {
                     player.setItemInHand(hand, result);
                 }
 
+                this.milkCooldown = MILK_COOLDOWN_TICKS;
                 setAggressive(true);
                 setTarget(player);
             }
